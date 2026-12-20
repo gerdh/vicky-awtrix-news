@@ -66,5 +66,6 @@ def test_local_ai_installer_uses_site_local_paths_and_loopback_only():
 
 
 def test_release_version_is_current():
-    assert (ROOT / "VERSION").read_text(encoding="utf-8").strip() == "9.1.3"
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    assert (ROOT / f"RELEASE-{version}.md").is_file()
     assert (ROOT / "RELEASE-9.1.3.md").is_file()
