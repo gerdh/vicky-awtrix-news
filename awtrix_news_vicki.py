@@ -461,6 +461,7 @@ def create_button_bulletin(pool):
         candidates,
         maximum=5,
         target_language=target_language,
+        log_callback=log,
     )
     if not messages:
         log("safe editor returned no button messages")
@@ -484,6 +485,7 @@ def create_bulletin(pool):
         candidates,
         maximum=MAX_MESSAGES,
         target_language=target_language,
+        log_callback=log,
     )
     if not messages:
         log("safe editor returned no messages")

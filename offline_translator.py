@@ -19,7 +19,12 @@ MODELS_DIR = Path(
     )
 )
 
+ENGLISH_PIVOT_LANGUAGES = frozenset({"el", "ja", "es"})
+
 MODEL_PATHS = {
+    ("el", "en"): MODELS_DIR / "opus-mt-el-en",
+    ("ja", "en"): MODELS_DIR / "fugumt-ja-en",
+    ("es", "en"): MODELS_DIR / "opus-mt-es-en",
     ("de", "fr"): MODELS_DIR / "opus-mt-de-fr",
     ("en", "fr"): MODELS_DIR / "opus-mt-en-fr",
     ("fr", "de"): MODELS_DIR / "opus-mt-fr-de",
@@ -92,6 +97,15 @@ def translate_title(
 
     if source_language == target_language:
         return source_text
+
+    if source_language in ENGLISH_PIVOT_LANGUAGES and target_language != "en":
+        english = translate_title(source_text, source_language, "en")
+        # Never pass an untranslated original to an English tokenizer.
+        if english == source_text:
+            return source_text
+        if ("en", target_language) not in MODEL_PATHS:
+            return source_text
+        return translate_title(english, "en", target_language)
 
     key = (source_language, target_language)
     if key not in MODEL_PATHS:

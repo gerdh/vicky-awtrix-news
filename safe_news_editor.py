@@ -3,7 +3,7 @@
 """Safe deterministic message creation for Vicky."""
 
 from ai_importance_sorter import sort_messages_by_ai_importance
-from offline_translator import translate_title
+from offline_translator import ENGLISH_PIVOT_LANGUAGES, translate_title
 
 
 def edit_items_safely(items, maximum=6, target_language="fr", log_callback=None):
@@ -24,6 +24,11 @@ def edit_items_safely(items, maximum=6, target_language="fr", log_callback=None)
 
         language = str(item.get("language", "")).strip().lower()
         translated = translate_title(original, language, target_language)
+
+        if language in ENGLISH_PIVOT_LANGUAGES and translated == " ".join(original.split()):
+            if log_callback:
+                log_callback(f"translation SKIP {item.get('source', language)}: no translated headline")
+            continue
 
         try:
             importance = int(item.get("priority", 5))

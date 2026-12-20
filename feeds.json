@@ -125,6 +125,33 @@
       "priority": 7,
       "enabled": true,
       "code": "WRD"
+    },
+    {
+      "name": "ert_greece",
+      "url": "https://www.ertnews.gr/feed/",
+      "color": "neutral",
+      "language": "el",
+      "priority": 10,
+      "enabled": true,
+      "code": "ERT"
+    },
+    {
+      "name": "nhk_japan",
+      "url": "https://news.web.nhk/n-data/conf/na/rss/cat0.xml",
+      "color": "neutral",
+      "language": "ja",
+      "priority": 10,
+      "enabled": true,
+      "code": "NHK"
+    },
+    {
+      "name": "elpais_spain",
+      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+      "color": "neutral",
+      "language": "es",
+      "priority": 10,
+      "enabled": true,
+      "code": "ELP"
     }
   ]
 }

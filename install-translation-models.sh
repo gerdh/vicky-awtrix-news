@@ -33,12 +33,15 @@ fi
 # CTranslate2-Modelle laufen anschließend ohne torch.
 if ! "$PYTHON_BIN" -c 'import torch' >/dev/null 2>&1; then
   echo "==> Installiere PyTorch für die Modell-Konvertierung"
-  "$PIP_BIN" install torch
+  "$PIP_BIN" install torch --index-url https://download.pytorch.org/whl/cpu
 fi
 
 mkdir -p "$BASE_DIR"
 
 MODELS=(
+  "el-en:Helsinki-NLP/opus-mt-tc-big-el-en"
+  "ja-en:staka/fugumt-ja-en"
+  "es-en:Helsinki-NLP/opus-mt-es-en"
   "de-fr:Helsinki-NLP/opus-mt-de-fr"
   "en-fr:Helsinki-NLP/opus-mt-en-fr"
   "fr-de:Helsinki-NLP/opus-mt-fr-de"
@@ -51,6 +54,7 @@ for entry in "${MODELS[@]}"; do
   pair="${entry%%:*}"
   model="${entry#*:}"
   target="$BASE_DIR/opus-mt-$pair"
+  [[ "$pair" != ja-en ]] || target="$BASE_DIR/fugumt-ja-en"
 
   # MarianTokenizer braucht neben dem CT2-Modell auch die originalen
   # SentencePiece-Dateien und vocab.json. Fehlt eine davon, muss das Modell
