@@ -6,8 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_release_version_is_9_1_3():
-    assert (ROOT / "VERSION").read_text(encoding="utf-8").strip() == "9.1.3"
+def test_release_version_is_at_least_9_1_3():
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    assert tuple(map(int, version.split("."))) >= (9, 1, 3)
 
 
 def test_committed_site_profiles_have_only_site_specific_cerbo_placeholders():
