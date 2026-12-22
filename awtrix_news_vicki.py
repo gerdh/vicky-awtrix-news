@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import hashlib
 import json
+import os
 import re
 import threading
 import time
@@ -32,7 +33,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import feedparser
 from colors import COLORS
-from display import clear, publish
+from display import clear, publish, shorten
 from news_ranker import prioritize_items
 from safe_news_editor import edit_items_safely
 from language_state import (
@@ -340,9 +341,21 @@ def publish_news(messages, items):
         color = color_for_message(message, items)
         source_code = source_code_for_message(message, items)
         display_text = f"{source_code}: {text}"
+        payload_text = display_text
+        if os.environ.get("VICKY_WHOISWHO_RED_NAMES") == "1":
+            try:
+                from whoiswho_colors import fragments
+                payload_text = fragments(
+                    shorten(display_text),
+                    color,
+                    load_output_language(),
+                )
+            except Exception as exc:
+                log(f"WhoIsWho color fallback: {exc}")
+
         publish(
             topic,
-            display_text,
+            payload_text,
             color=color,
             repeat=2,
         )
